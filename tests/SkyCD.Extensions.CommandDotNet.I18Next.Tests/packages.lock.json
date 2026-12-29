@@ -105,7 +105,7 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
-      "skycd.extensions.commanddotnet.i18n": {
+      "skycd.extensions.commanddotnet.i18next": {
         "type": "Project",
         "dependencies": {
           "CommandDotNet": "[8.1.1, 10.0.0)",

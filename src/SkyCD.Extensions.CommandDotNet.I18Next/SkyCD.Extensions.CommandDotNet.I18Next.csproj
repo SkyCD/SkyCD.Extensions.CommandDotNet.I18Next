@@ -4,8 +4,8 @@
         <Nullable>enable</Nullable>
         <Version>0.1.1</Version>
         <Authors>SkyCD</Authors>
-        <Description>Connect CommandDotNet to an application internationalization provider.</Description>
-        <RepositoryUrl>https://github.com/SkyCD/SkyCD.Extensions.CommandDotNet.I18n</RepositoryUrl>
+        <Description>Connect CommandDotNet to an I18Next.Net instance.</Description>
+        <RepositoryUrl>https://github.com/SkyCD/SkyCD.Extensions.CommandDotNet.I18Next</RepositoryUrl>
         <PackageLicenseFile>LICENSE</PackageLicenseFile>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageTags>commanddotnet;cli;i18n;internationalization</PackageTags>

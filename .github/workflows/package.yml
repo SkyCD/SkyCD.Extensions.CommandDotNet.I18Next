@@ -1,4 +1,4 @@
-name: CommandDotNet i18n package
+name: CommandDotNet I18Next package
 
 on:
   pull_request:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  PROJECT: src/SkyCD.Extensions.CommandDotNet.I18n/SkyCD.Extensions.CommandDotNet.I18n.csproj
+  PROJECT: src/SkyCD.Extensions.CommandDotNet.I18Next/SkyCD.Extensions.CommandDotNet.I18Next.csproj
 
 jobs:
   test:
@@ -24,9 +24,9 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
-      - run: dotnet restore SkyCD.Extensions.CommandDotNet.I18n.slnx --locked-mode
-      - run: dotnet format SkyCD.Extensions.CommandDotNet.I18n.slnx --verify-no-changes --no-restore --verbosity minimal
-      - run: dotnet test SkyCD.Extensions.CommandDotNet.I18n.slnx --configuration Release --no-restore
+      - run: dotnet restore SkyCD.Extensions.CommandDotNet.I18Next.slnx --locked-mode
+      - run: dotnet format SkyCD.Extensions.CommandDotNet.I18Next.slnx --verify-no-changes --no-restore --verbosity minimal
+      - run: dotnet test SkyCD.Extensions.CommandDotNet.I18Next.slnx --configuration Release --no-restore
       - if: runner.os == 'Linux'
         uses: aquasecurity/trivy-action@v0.36.0
         with:

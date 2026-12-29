@@ -1,7 +1,7 @@
-[![License](https://img.shields.io/github/license/SkyCD/SkyCD.Extensions.CommandDotNet.I18n?style=flat-square&label=license)](LICENSE)
-[![Build](https://img.shields.io/github/actions/workflow/status/SkyCD/SkyCD.Extensions.CommandDotNet.I18n/package.yml?style=flat-square&branch=main&label=build)](https://github.com/SkyCD/SkyCD.Extensions.CommandDotNet.I18n/actions/workflows/package.yml)
+[![License](https://img.shields.io/github/license/SkyCD/SkyCD.Extensions.CommandDotNet.I18Next?style=flat-square&label=license)](LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/SkyCD/SkyCD.Extensions.CommandDotNet.I18Next/package.yml?style=flat-square&branch=main&label=build)](https://github.com/SkyCD/SkyCD.Extensions.CommandDotNet.I18Next/actions/workflows/package.yml)
 
-# SkyCD.Extensions.CommandDotNet.I18n
+# SkyCD.Extensions.CommandDotNet.I18Next
 
 A .NET 10 integration for connecting an application's [I18Next.Net](https://github.com/DarkLiKally/I18Next.Net)
 instance to CommandDotNet help and diagnostics.
@@ -12,7 +12,7 @@ Configure authentication for the [SkyCD NuGet feed](https://docs.github.com/en/p
 then run this from the consuming project directory.
 
 ```sh
-dotnet add package SkyCD.Extensions.CommandDotNet.I18n --version 0.1.1
+dotnet add package SkyCD.Extensions.CommandDotNet.I18Next --version 0.1.1
 ```
 
 The package accepts CommandDotNet 8.1.1 through 9.x and
@@ -23,7 +23,7 @@ and the I18Next.Net.Abstractions 2.0.0 contract.
 
 ```csharp
 using CommandDotNet;
-using SkyCD.Extensions.CommandDotNet.I18n;
+using SkyCD.Extensions.CommandDotNet.I18Next;
 
 return new AppRunner<CatalogCommands>()
     .UseI18n(i18n)

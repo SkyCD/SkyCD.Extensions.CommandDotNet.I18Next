@@ -4,13 +4,13 @@ using System.Reflection;
 using global::CommandDotNet;
 using global::CommandDotNet.Rendering;
 using I18Next.Net;
-using SkyCD.Extensions.CommandDotNet.I18n;
+using SkyCD.Extensions.CommandDotNet.I18Next;
 using Xunit;
 
-namespace SkyCD.Extensions.CommandDotNet.I18n.Tests;
+namespace SkyCD.Extensions.CommandDotNet.I18Next.Tests;
 
 [Collection(nameof(CommandDotNetResourcesCollection))]
-public sealed class I18nExtensionsTests
+public sealed class I18NextExtensionsTests
 {
     [Fact]
     public void Help_LocalizesAttributeDescriptionsAndFrameworkHeadings()
