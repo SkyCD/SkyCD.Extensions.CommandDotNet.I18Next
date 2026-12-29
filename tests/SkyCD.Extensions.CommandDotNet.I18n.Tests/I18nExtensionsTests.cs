@@ -1,9 +1,9 @@
+using System;
 using System.IO;
+using System.Reflection;
 using global::CommandDotNet;
 using global::CommandDotNet.Rendering;
 using I18Next.Net;
-using I18Next.Net.Backends;
-using I18Next.Net.Plugins;
 using SkyCD.Extensions.CommandDotNet.I18n;
 using Xunit;
 
@@ -19,10 +19,7 @@ public sealed class I18nExtensionsTests
         var previousResources = Resources.A;
         try
         {
-            var backend = new InMemoryBackend();
-            backend.AddTranslation("lt", "translation", "commands.open.description", "Atverti katalogą");
-            backend.AddTranslation("lt", "translation", "Help_Usage", "Naudojimas");
-            var i18n = new I18NextNet(backend, new DefaultTranslator(backend)) { Language = "lt" };
+            var i18n = DispatchProxy.Create<II18Next, TestTranslations>();
 
             var runner = new AppRunner<RootCommand>()
                 .UseI18n(i18n)
@@ -36,6 +33,26 @@ public sealed class I18nExtensionsTests
         finally
         {
             Resources.A = previousResources;
+        }
+    }
+
+    public class TestTranslations : DispatchProxy
+    {
+        protected override object? Invoke(MethodInfo? targetMethod, object?[]? args)
+        {
+            var translation = args?[0] switch
+            {
+                "commands.open.description" => "Atverti katalogą",
+                "Help_Usage" => "Naudojimas",
+                _ => null
+            };
+
+            return targetMethod?.Name switch
+            {
+                nameof(II18Next.Exists) => translation is not null,
+                nameof(II18Next.T) => translation,
+                _ => throw new NotSupportedException(targetMethod?.Name)
+            };
         }
     }
 

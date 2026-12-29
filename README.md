@@ -17,7 +17,7 @@ dotnet add package SkyCD.Extensions.CommandDotNet.I18n --version 0.1.1
 
 The package accepts CommandDotNet 8.1.1 through 9.x and
 I18Next.Net.Abstractions 2.x. The integration test uses CommandDotNet 8.1.1
-and I18Next.Net 2.0.0.
+and the I18Next.Net.Abstractions 2.0.0 contract.
 
 ## Usage
 
