@@ -37,6 +37,11 @@
           "JetBrains.Annotations": "2024.3.0"
         }
       },
+      "I18Next.Net.Abstractions": {
+        "type": "Transitive",
+        "resolved": "2.0.0",
+        "contentHash": "U+ne64FqVdwVIK/NzpvR+PH0+s3uwxg2pIEAP29oiUvkON8pdRkXXz4WQBiBdaGXYQy11ZreJBF7HoopS8exLA=="
+      },
       "JetBrains.Annotations": {
         "type": "Transitive",
         "resolved": "2024.3.0",
@@ -100,10 +105,11 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
-      "skycd.extensions.commanddotnet.i18n": {
+      "skycd.extensions.commanddotnet.i18next": {
         "type": "Project",
         "dependencies": {
-          "CommandDotNet": "[8.1.1, )"
+          "CommandDotNet": "[8.1.1, 10.0.0)",
+          "I18Next.Net.Abstractions": "[2.0.0, 3.0.0)"
         }
       }
     }
