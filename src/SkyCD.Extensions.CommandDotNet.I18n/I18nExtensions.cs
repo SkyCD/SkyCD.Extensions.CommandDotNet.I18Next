@@ -1,25 +1,22 @@
 using System;
 using CommandDotNet;
+using I18Next.Net;
 
 namespace SkyCD.Extensions.CommandDotNet.I18n;
 
 public static class I18nExtensions
 {
-    /// <summary>
-    /// Connects command attribute keys and framework resource keys to the application's i18n provider.
-    /// Return null for a missing key to retain the default text.
-    /// </summary>
-    public static AppRunner UseI18n(
-        this AppRunner runner,
-        Func<string, string?> translate,
-        Func<string, string?>? translateFramework = null)
+    /// <summary>Uses the provided I18Next instance for command text and framework resource keys.</summary>
+    public static AppRunner UseI18n(this AppRunner runner, II18Next i18n)
     {
         ArgumentNullException.ThrowIfNull(runner);
-        ArgumentNullException.ThrowIfNull(translate);
+        ArgumentNullException.ThrowIfNull(i18n);
 
-        runner.AppSettings.Localization.Localize = translate;
+        string? Translate(string key) => i18n.Exists(key) ? i18n.T(key) : null;
+
+        runner.AppSettings.Localization.Localize = Translate;
         runner.AppSettings.Localization.UseMemberNamesAsKeys = true;
-        Resources.A = new ResourcesProxy(translateFramework ?? translate, memberNameAsKey: true);
+        Resources.A = new ResourcesProxy(Translate, memberNameAsKey: true);
         return runner;
     }
 }

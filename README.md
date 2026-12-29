@@ -3,8 +3,8 @@
 
 # SkyCD.Extensions.CommandDotNet.I18n
 
-A .NET 10 integration for connecting an application's i18n provider to
-CommandDotNet help and diagnostics. It works directly with CommandDotNet.
+A .NET 10 integration for connecting an application's [I18Next.Net](https://github.com/DarkLiKally/I18Next.Net)
+instance to CommandDotNet help and diagnostics.
 
 ## Installation
 
@@ -12,7 +12,7 @@ Configure authentication for the [SkyCD NuGet feed](https://docs.github.com/en/p
 then run this from the consuming project directory.
 
 ```sh
-dotnet add package SkyCD.Extensions.CommandDotNet.I18n --version 0.1.0
+dotnet add package SkyCD.Extensions.CommandDotNet.I18n --version 0.1.1
 ```
 
 ## Usage
@@ -22,7 +22,7 @@ using CommandDotNet;
 using SkyCD.Extensions.CommandDotNet.I18n;
 
 return new AppRunner<CatalogCommands>()
-    .UseI18n(key => translations.TryGetValue(key, out var value) ? value : null)
+    .UseI18n(i18n)
     .Run(args);
 
 public sealed class CatalogCommands
@@ -32,11 +32,11 @@ public sealed class CatalogCommands
 }
 ```
 
-Attribute descriptions are looked up using their declared keys. CommandDotNet
-framework text uses resource member names such as `Help_Usage`. Pass
-`translateFramework` if you keep those strings in a separate catalog. Return
-`null` for missing translations so default text is preserved. The application
-owns locale selection and translation catalogs.
+Pass your configured `II18Next` instance. Attribute descriptions use their
+declared keys and framework text uses CommandDotNet resource member names such
+as `Help_Usage`. Lookups use the instance's settings, including the active
+language, default namespace, and fallbacks. CommandDotNet keeps its default
+text when the provider has no translation.
 
 CommandDotNet 8 keeps framework resources process-wide. Calling `UseI18n`
 updates those resources. Hosts with several runners using different
