@@ -117,8 +117,8 @@
       "skycd.extensions.commanddotnet.i18n": {
         "type": "Project",
         "dependencies": {
-          "CommandDotNet": "[8.1.1, )",
-          "I18Next.Net.Abstractions": "[2.0.0, )"
+          "CommandDotNet": "[8.1.1, 10.0.0)",
+          "I18Next.Net.Abstractions": "[2.0.0, 3.0.0)"
         }
       }
     }
