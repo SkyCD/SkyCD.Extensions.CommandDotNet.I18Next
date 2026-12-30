@@ -15,7 +15,6 @@ public static class I18NextExtensions
     {
         ArgumentNullException.ThrowIfNull(runner);
         ArgumentNullException.ThrowIfNull(i18n);
-
         ArgumentNullException.ThrowIfNull(mapKey);
 
         string? Translate(string key)
@@ -24,7 +23,7 @@ public static class I18NextExtensions
             return i18n.Exists(catalogKey) ? i18n.T(catalogKey) : null;
         }
 
-        runner.AppSettings.Localization.Localize = Translate;
+        runner.AppSettings.Localization.Localize = key => string.IsNullOrWhiteSpace(key) ? key : Translate(key) ?? key;
         runner.AppSettings.Localization.UseMemberNamesAsKeys = true;
         Resources.A = new ResourcesProxy(Translate, memberNameAsKey: true);
         return runner;
