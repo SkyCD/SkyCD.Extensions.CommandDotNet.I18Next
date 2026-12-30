@@ -17,9 +17,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest, macos-26]
     runs-on: ${{ matrix.os }}
     steps:
+      - name: Require macOS ARM64
+        if: runner.os == 'macOS'
+        shell: bash
+        run: test "$(uname -m)" = arm64
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
         with:
@@ -54,7 +58,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: write
+      id-token: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -68,6 +72,11 @@ jobs:
           test "$GITHUB_REF_NAME" = "v$(dotnet msbuild "$PROJECT" -getProperty:PackageVersion)"
       - run: dotnet restore "$PROJECT" --locked-mode
       - run: dotnet pack "$PROJECT" --configuration Release --no-restore --output artifacts
-      - run: dotnet nuget push 'artifacts/*.nupkg' --source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" --api-key "$PACKAGE_TOKEN" --skip-duplicate
+      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
+        id: nuget
+        with:
+          user: MekDrop
+      - name: Publish to NuGet.org
+        run: dotnet nuget push 'artifacts/*.nupkg' --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate
         env:
-          PACKAGE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
