@@ -28,6 +28,7 @@ public sealed class I18NextExtensionsTests
             Assert.Equal(0, runner.Run("open", "--help"));
             Assert.Contains("Atverti katalogą", output.ToString());
             Assert.Contains("Naudojimas", output.ToString());
+            Assert.Contains("open <catalog-path>", output.ToString());
             Assert.Equal(new Resources().Help_Options, Resources.A.Help_Options);
         }
         finally
@@ -63,7 +64,7 @@ public sealed class I18NextExtensionsTests
 
     public sealed class RootCommand
     {
-        [Command("open", Description = "commands.open.description")]
+        [Command("open", Description = "commands.open.description", Usage = "%AppName% %CmdPath% <catalog-path>")]
         public void Open(string path)
         {
         }

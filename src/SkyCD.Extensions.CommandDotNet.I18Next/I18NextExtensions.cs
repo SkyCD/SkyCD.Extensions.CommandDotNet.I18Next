@@ -14,7 +14,7 @@ public static class I18NextExtensions
 
         string? Translate(string key) => i18n.Exists(key) ? i18n.T(key) : null;
 
-        runner.AppSettings.Localization.Localize = Translate;
+        runner.AppSettings.Localization.Localize = key => string.IsNullOrWhiteSpace(key) ? key : Translate(key) ?? key;
         runner.AppSettings.Localization.UseMemberNamesAsKeys = true;
         Resources.A = new ResourcesProxy(Translate, memberNameAsKey: true);
         return runner;
