@@ -2,7 +2,7 @@
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
-        <Version>0.1.1</Version>
+        <Version>0.2.0</Version>
         <Authors>SkyCD</Authors>
         <Description>Connect CommandDotNet to an I18Next.Net instance.</Description>
         <RepositoryUrl>https://github.com/SkyCD/SkyCD.Extensions.CommandDotNet.I18Next</RepositoryUrl>

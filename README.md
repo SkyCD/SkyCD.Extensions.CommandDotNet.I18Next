@@ -12,7 +12,7 @@ Configure authentication for the [SkyCD NuGet feed](https://docs.github.com/en/p
 then run this from the consuming project directory.
 
 ```sh
-dotnet add package SkyCD.Extensions.CommandDotNet.I18Next --version 0.1.1
+dotnet add package SkyCD.Extensions.CommandDotNet.I18Next --version 0.2.0
 ```
 
 The package accepts CommandDotNet 8.1.1 through 9.x and
@@ -41,6 +41,10 @@ declared keys and framework text uses CommandDotNet resource member names such
 as `Help_Usage`. Lookups use the instance's settings, including the active
 language, default namespace, and fallbacks. CommandDotNet keeps its default
 text when the provider has no translation.
+
+If your catalogs use different key names, pass a key mapping to
+`UseI18n(i18n, mapKey)`. The mapper returns a catalog key. I18Next still
+performs the lookup and handles fallbacks.
 
 CommandDotNet 8 keeps framework resources process-wide. Calling `UseI18n`
 updates those resources. Hosts with several runners using different

@@ -7,12 +7,22 @@ namespace SkyCD.Extensions.CommandDotNet.I18Next;
 public static class I18NextExtensions
 {
     /// <summary>Uses the provided I18Next instance for command text and framework resource keys.</summary>
-    public static AppRunner UseI18n(this AppRunner runner, II18Next i18n)
+    public static AppRunner UseI18n(this AppRunner runner, II18Next i18n) =>
+        UseI18n(runner, i18n, static key => key);
+
+    /// <summary>Maps CommandDotNet keys to catalog keys before looking them up in I18Next.</summary>
+    public static AppRunner UseI18n(this AppRunner runner, II18Next i18n, Func<string, string> mapKey)
     {
         ArgumentNullException.ThrowIfNull(runner);
         ArgumentNullException.ThrowIfNull(i18n);
 
-        string? Translate(string key) => i18n.Exists(key) ? i18n.T(key) : null;
+        ArgumentNullException.ThrowIfNull(mapKey);
+
+        string? Translate(string key)
+        {
+            var catalogKey = mapKey(key);
+            return i18n.Exists(catalogKey) ? i18n.T(catalogKey) : null;
+        }
 
         runner.AppSettings.Localization.Localize = Translate;
         runner.AppSettings.Localization.UseMemberNamesAsKeys = true;
