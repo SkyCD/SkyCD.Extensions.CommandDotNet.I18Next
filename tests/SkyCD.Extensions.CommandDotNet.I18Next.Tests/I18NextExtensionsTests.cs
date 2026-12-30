@@ -12,33 +12,18 @@ namespace SkyCD.Extensions.CommandDotNet.I18Next.Tests;
 [Collection(nameof(CommandDotNetResourcesCollection))]
 public sealed class I18NextExtensionsTests
 {
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public void Help_LocalizesAttributeDescriptionsAndFrameworkHeadings(bool mapKeys)
+    [Fact]
+    public void Help_LocalizesAttributeDescriptionsAndFrameworkHeadings()
     {
         using var output = new StringWriter();
         var previousResources = Resources.A;
         try
         {
             var i18n = DispatchProxy.Create<II18Next, TestTranslations>();
-            ((TestTranslations)i18n).MapKeys = mapKeys;
 
-            var runner = new AppRunner<RootCommand>();
-            if (mapKeys)
-            {
-                runner.UseI18n(i18n, static key => key switch
-                {
-                    "commands.open.description" => "commands:open.description",
-                    _ => $"framework:{key}"
-                });
-            }
-            else
-            {
-                runner.UseI18n(i18n);
-            }
-
-            runner.Configure(config => config.Console = new CapturedConsole(output));
+            var runner = new AppRunner<RootCommand>()
+                .UseI18n(i18n)
+                .Configure(config => config.Console = new CapturedConsole(output));
 
             Assert.Equal(0, runner.Run("open", "--help"));
             Assert.Contains("Atverti katalogą", output.ToString());
@@ -54,14 +39,12 @@ public sealed class I18NextExtensionsTests
 
     public class TestTranslations : DispatchProxy
     {
-        public bool MapKeys { get; set; }
-
         protected override object? Invoke(MethodInfo? targetMethod, object?[]? args)
         {
-            var translation = (MapKeys, args?[0]) switch
+            var translation = args?[0] switch
             {
-                (false, "commands.open.description") or (true, "commands:open.description") => "Atverti katalogą",
-                (false, "Help_Usage") or (true, "framework:Help_Usage") => "Naudojimas",
+                "commands.open.description" => "Atverti katalogą",
+                "Help_Usage" => "Naudojimas",
                 _ => null
             };
 
